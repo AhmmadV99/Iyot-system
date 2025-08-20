@@ -1,0 +1,192 @@
+-- // Fullscreen Key System GUI (Professional Dark Theme with Floating Bubbles)
+-- Settings
+local REQUIRED_KEY = "Unison-Forever-key-Hhdskwhbe"
+local DISCORD_LINK = "https://discord.gg/Fv85Vp5jcc"
+local BUBBLE_COUNT = 60 -- number of floating bubbles
+
+-- Gui Parent
+local guiParent = (gethui and gethui()) or game:GetService("CoreGui")
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 999999
+gui.Parent = guiParent
+
+-- Background
+local background = Instance.new("Frame")
+background.Size = UDim2.new(1, 0, 1, 0)
+background.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+background.BorderSizePixel = 0
+background.Parent = gui
+
+-- Bubble System
+local TweenService = game:GetService("TweenService")
+local bubbleFolder = Instance.new("Folder", background)
+bubbleFolder.Name = "Bubbles"
+
+local function createBubble()
+    local size = math.random(6, 12) -- bubble size
+    local bubble = Instance.new("Frame")
+    bubble.Size = UDim2.new(0, size, 0, size)
+    bubble.Position = UDim2.new(math.random(), 0, math.random(), 0)
+    bubble.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    bubble.BackgroundTransparency = 0.4
+    bubble.BorderSizePixel = 0
+    bubble.Parent = bubbleFolder
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(1, 0) -- makes perfect circle
+    corner.Parent = bubble
+
+    -- random floating motion
+    local function float()
+        local newPos = UDim2.new(math.random(), 0, math.random(), 0)
+        local tween = TweenService:Create(bubble, TweenInfo.new(math.random(8, 15), Enum.EasingStyle.Linear), {
+            Position = newPos
+        })
+        tween:Play()
+        tween.Completed:Connect(float)
+    end
+
+    float()
+end
+
+for i = 1, BUBBLE_COUNT do
+    createBubble()
+end
+
+-- Main Panel
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 500, 0, 320)
+mainFrame.Position = UDim2.new(0.5, -250, 0.5, -160)
+mainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = background
+
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 14)
+
+local outline = Instance.new("UIStroke", mainFrame)
+outline.Color = Color3.fromRGB(150, 0, 0)
+outline.Thickness = 2
+outline.Transparency = 0.2
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+title.Text = "🔑 This Script Requires a Key"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Parent = mainFrame
+
+Instance.new("UICorner", title).CornerRadius = UDim.new(0, 14)
+
+-- Key Input
+local keyBox = Instance.new("TextBox")
+keyBox.Size = UDim2.new(0.65, 0, 0, 45)
+keyBox.Position = UDim2.new(0.05, 0, 0.28, 0)
+keyBox.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+keyBox.Text = ""
+keyBox.PlaceholderText = "Enter your key..."
+keyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyBox.TextScaled = true
+keyBox.Font = Enum.Font.Gotham
+keyBox.ClearTextOnFocus = false
+keyBox.Parent = mainFrame
+
+Instance.new("UICorner", keyBox).CornerRadius = UDim.new(0, 10)
+local keyStroke = Instance.new("UIStroke", keyBox)
+keyStroke.Color = Color3.fromRGB(150, 0, 0)
+keyStroke.Thickness = 2
+keyStroke.Transparency = 0.2
+
+-- Paste Button
+local pasteBtn = Instance.new("TextButton")
+pasteBtn.Size = UDim2.new(0.25, 0, 0, 45)
+pasteBtn.Position = UDim2.new(0.72, 0, 0.28, 0)
+pasteBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+pasteBtn.Text = "Paste"
+pasteBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+pasteBtn.TextScaled = true
+pasteBtn.Font = Enum.Font.GothamBold
+pasteBtn.Parent = mainFrame
+
+Instance.new("UICorner", pasteBtn).CornerRadius = UDim.new(0, 10)
+local pasteStroke = Instance.new("UIStroke", pasteBtn)
+pasteStroke.Color = Color3.fromRGB(150, 0, 0)
+pasteStroke.Thickness = 2
+pasteStroke.Transparency = 0.2
+
+-- Submit Button
+local submitBtn = Instance.new("TextButton")
+submitBtn.Size = UDim2.new(0.9, 0, 0, 55)
+submitBtn.Position = UDim2.new(0.05, 0, 0.55, 0)
+submitBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+submitBtn.Text = "Submit Key"
+submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+submitBtn.TextScaled = true
+submitBtn.Font = Enum.Font.GothamBold
+submitBtn.Parent = mainFrame
+
+Instance.new("UICorner", submitBtn).CornerRadius = UDim.new(0, 12)
+
+-- Status Label
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(0.9, 0, 0, 30)
+status.Position = UDim2.new(0.05, 0, 0.78, 0)
+status.BackgroundTransparency = 1
+status.Text = ""
+status.TextColor3 = Color3.fromRGB(255, 80, 80)
+status.TextScaled = true
+status.Font = Enum.Font.GothamBold
+status.Parent = mainFrame
+
+-- Discord Button
+local discordBtn = Instance.new("TextButton")
+discordBtn.Size = UDim2.new(0.9, 0, 0, 40)
+discordBtn.Position = UDim2.new(0.05, 0, 0.9, 0)
+discordBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+discordBtn.Text = "Join Discord for Key"
+discordBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+discordBtn.TextScaled = true
+discordBtn.Font = Enum.Font.GothamBold
+discordBtn.Parent = mainFrame
+
+Instance.new("UICorner", discordBtn).CornerRadius = UDim.new(0, 10)
+local discordStroke = Instance.new("UIStroke", discordBtn)
+discordStroke.Color = Color3.fromRGB(150, 0, 0)
+discordStroke.Thickness = 2
+discordStroke.Transparency = 0.2
+
+-- Functions
+pasteBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(DISCORD_LINK)
+        pasteBtn.Text = "Copied!"
+    else
+        pasteBtn.Text = "Copy manually"
+    end
+    task.delay(1.5, function() pasteBtn.Text = "Paste" end)
+end)
+
+discordBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(DISCORD_LINK)
+        discordBtn.Text = "Link Copied!"
+    else
+        discordBtn.Text = "Copy manually"
+    end
+    task.delay(1.5, function() discordBtn.Text = "Join Discord for Key" end)
+end)
+
+submitBtn.MouseButton1Click:Connect(function()
+    if keyBox.Text == REQUIRED_KEY then
+        gui:Destroy()
+    else
+        status.Text = "❌ Invalid Key!"
+        task.delay(2, function() status.Text = "" end)
+    end
+end)
